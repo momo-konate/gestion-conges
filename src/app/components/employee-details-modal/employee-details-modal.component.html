@@ -1,0 +1,116 @@
+<div class="fixed inset-0 bg-slate-900/20 backdrop-blur-xs flex items-center justify-center z-50 p-4 animate-fade-in">
+  <div class="bg-white rounded-lg border border-gray-200 shadow-lg w-full max-w-md overflow-hidden animate-scale-in">
+    
+    <!-- Header -->
+    <div class="px-5 py-4 border-b border-gray-150 flex justify-between items-center bg-gray-50/50">
+      <h3 class="text-xs font-bold text-gray-900 uppercase tracking-wider">Fiche du collaborateur</h3>
+      <button (click)="close.emit()" class="text-gray-400 hover:text-gray-600 transition-colors cursor-pointer">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- Body -->
+    <div class="p-5 space-y-4 text-xs">
+      <!-- Profile Header -->
+      <div class="flex items-center gap-4 pb-3 border-b border-gray-100">
+        <div class="w-12 h-12 rounded-md bg-gray-900 text-white flex items-center justify-center text-sm font-bold select-none">
+          {{ employeeDetail.prenom.charAt(0) }}{{ employeeDetail.nom.charAt(0) }}
+        </div>
+        <div>
+          <h4 class="font-bold text-sm text-gray-900">{{ employeeDetail.prenom }} {{ employeeDetail.nom }}</h4>
+          <span class="text-[10px] px-2 py-0.5 rounded font-semibold border inline-block mt-1"
+                [ngClass]="employeeDetail.role === 'ADMIN' ? 'bg-purple-50 text-purple-700 border-purple-200' : 'bg-slate-50 text-slate-700 border-slate-200'">
+            {{ employeeDetail.role === 'ADMIN' ? 'Responsable / Admin' : 'Collaborateur' }}
+          </span>
+        </div>
+      </div>
+
+      <!-- Details Grid -->
+      <div class="grid grid-cols-2 gap-4">
+        <div>
+          <span class="block text-[10px] font-bold text-gray-400 uppercase tracking-wider mb-0.5">Poste</span>
+          <span class="font-semibold text-gray-800">{{ employeeDetail.poste || '-' }}</span>
+        </div>
+        <div>
+          <span class="block text-[10px] font-bold text-gray-400 uppercase tracking-wider mb-0.5">Département</span>
+          <span class="font-semibold text-gray-800">{{ employeeDetail.departementNom || '-' }}</span>
+        </div>
+        <div>
+          <span class="block text-[10px] font-bold text-gray-400 uppercase tracking-wider mb-0.5">Manager</span>
+          <span class="font-semibold text-gray-800">{{ employeeDetail.managerNomComplet || '-' }}</span>
+        </div>
+        <div>
+          <span class="block text-[10px] font-bold text-gray-400 uppercase tracking-wider mb-0.5">Sexe / Genre</span>
+          <span class="font-semibold text-gray-800">{{ employeeDetail.sexe || '-' }}</span>
+        </div>
+        <div>
+          <span class="block text-[10px] font-bold text-gray-400 uppercase tracking-wider mb-0.5">Date de naissance</span>
+          <span class="font-semibold text-gray-800">{{ formatDate(employeeDetail.dateNaissance) || '-' }}</span>
+        </div>
+        <div>
+          <span class="block text-[10px] font-bold text-gray-400 uppercase tracking-wider mb-0.5">Date d'embauche</span>
+          <span class="font-semibold text-gray-800">{{ formatDate(employeeDetail.dateEmbauche) || '-' }}</span>
+        </div>
+        <div>
+          <span class="block text-[10px] font-bold text-gray-400 uppercase tracking-wider mb-1">Adresse Email</span>
+          <span class="font-semibold text-gray-800 truncate block max-w-full">{{ employeeDetail.email }}</span>
+        </div>
+        <div>
+          <span class="block text-[10px] font-bold text-gray-400 uppercase tracking-wider mb-1">Téléphone</span>
+          <span class="font-semibold text-gray-800">{{ employeeDetail.telephone || '-' }}</span>
+        </div>
+      </div>
+
+      <!-- Status Info -->
+      <div class="p-3 bg-gray-50 rounded border border-gray-150 flex items-center justify-between mt-2">
+        <span class="text-gray-500 font-semibold">Statut du compte</span>
+        <span class="font-bold text-[10px] uppercase tracking-wide" [ngClass]="employeeDetail.actif ? 'text-green-600' : 'text-red-500'">
+          {{ employeeDetail.actif ? 'Actif' : 'Désactivé' }}
+        </span>
+      </div>
+
+      <!-- Balance Info / Configuration -->
+      <div class="mt-4 pt-3 border-t border-gray-150">
+        <span class="block text-[10px] font-bold text-gray-500 uppercase tracking-wider mb-2">Solde de congés ({{ currentYear }})</span>
+        @if (editingSolde) {
+          <div class="flex items-center gap-2">
+            <input type="number" 
+                   [value]="newJoursAcquis" 
+                   (input)="onJoursAcquisInput($event)"
+                   class="w-24 px-2 py-1 bg-white border border-gray-200 rounded focus:outline-none focus:border-gray-900 text-xs font-semibold text-gray-800" />
+            <button (click)="saveSolde.emit(employeeDetail.id || employeeDetail.employeId)" 
+                    class="px-3 py-1 bg-gray-900 hover:bg-gray-800 text-white rounded text-[10px] font-bold cursor-pointer transition-colors">
+              Enregistrer
+            </button>
+            <button (click)="cancelEditingSolde.emit()" 
+                    class="px-3 py-1 border border-gray-200 hover:bg-gray-50 text-gray-600 rounded text-[10px] font-bold cursor-pointer transition-colors">
+              Annuler
+            </button>
+          </div>
+        } @else {
+          <div class="flex items-center justify-between p-3 bg-gray-50 rounded border border-gray-150">
+            <div class="flex items-baseline gap-2">
+              <span class="text-lg font-bold text-gray-900">{{ currentEmployeeSolde?.joursRestants ?? '-' }} j</span>
+              <span class="text-[9px] text-gray-400 font-semibold uppercase tracking-wide">restants / {{ currentEmployeeSolde?.joursAcquis ?? '-' }} j acquis</span>
+            </div>
+            <button (click)="startEditingSolde.emit()" 
+                    class="px-2 py-1 border border-gray-250 hover:bg-gray-100 text-gray-600 font-semibold text-[10px] rounded transition-colors cursor-pointer">
+              Modifier le solde
+            </button>
+          </div>
+        }
+      </div>
+
+    </div>
+
+    <!-- Footer -->
+    <div class="px-5 py-3 border-t border-gray-150 flex justify-end bg-gray-50/50">
+      <button (click)="close.emit()"
+              class="px-4 py-1.5 bg-gray-900 hover:bg-gray-800 text-white rounded text-[10px] font-bold cursor-pointer transition-colors">
+        Fermer
+      </button>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,77 @@
+<div class="space-y-4">
+  <div class="flex flex-col sm:flex-row justify-between items-stretch sm:items-center gap-3 bg-white p-4 border border-gray-200 rounded-lg shadow-sm">
+    <div class="flex items-center gap-3 flex-1 max-w-md">
+      <span class="text-xs font-bold text-gray-700 uppercase tracking-wide whitespace-nowrap">{{ filteredEmployes.length }} Collaborateurs</span>
+      <div class="relative w-full">
+        <span class="absolute inset-y-0 left-0 flex items-center pl-2.5 pointer-events-none text-gray-400">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+          </svg>
+        </span>
+        <input type="text" 
+               [value]="searchTerm" 
+               (input)="onSearch($event)"
+               placeholder="Rechercher par nom, prénom ou email..." 
+               class="w-full pl-8 pr-3 py-1.5 bg-white border border-gray-200 rounded focus:border-gray-900 focus:outline-none transition-colors text-xs text-gray-800" />
+      </div>
+    </div>
+    <button (click)="addEmployee.emit()"
+            class="px-3 py-1.5 bg-gray-900 hover:bg-gray-800 text-white font-semibold text-xs rounded transition-colors cursor-pointer flex items-center justify-center gap-1">
+      <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
+      </svg>
+      Créer un profil
+    </button>
+  </div>
+
+  <!-- Employees Table -->
+  <div class="bg-white border border-gray-200 rounded-lg overflow-hidden shadow-sm">
+    <table class="w-full text-left border-collapse text-xs">
+      <thead>
+        <tr class="bg-gray-50 border-b border-gray-200 text-gray-500 font-semibold text-[10px] uppercase tracking-wider">
+          <th class="px-4 py-3">Nom</th>
+          <th class="px-4 py-3">Email / Contact</th>
+          <th class="px-4 py-3">Rôle</th>
+          <th class="px-4 py-3">Statut</th>
+          <th class="px-4 py-3 text-right">Actions</th>
+        </tr>
+      </thead>
+      <tbody class="divide-y divide-gray-150">
+        @for (emp of filteredEmployes; track emp.id) {
+          <tr [ngClass]="{'opacity-60': !emp.actif}" class="hover:bg-gray-50/50 transition-colors">
+            <td class="px-4 py-3 font-semibold text-gray-800">{{ emp.prenom }} {{ emp.nom }}</td>
+            <td class="px-4 py-3 text-gray-500 font-medium">
+              {{ emp.email }}
+              <span class="block text-[10px] text-gray-400">{{ emp.telephone }}</span>
+            </td>
+            <td class="px-4 py-3">
+              <span class="px-2 py-0.5 rounded text-[10px] font-semibold border"
+                    [ngClass]="emp.role === 'ADMIN' ? 'bg-purple-50 text-purple-700 border-purple-200' : 'bg-slate-50 text-slate-700 border-slate-200'">
+                {{ emp.role === 'ADMIN' ? 'Admin' : 'Employé' }}
+              </span>
+            </td>
+            <td class="px-4 py-3">
+              <span class="font-bold text-[10px]" [ngClass]="emp.actif ? 'text-green-600' : 'text-red-500'">
+                {{ emp.actif ? 'Actif' : 'Désactivé' }}
+              </span>
+            </td>
+            <td class="px-4 py-3 text-right space-x-1.5 whitespace-nowrap">
+              <button (click)="details.emit(emp)"
+                      class="text-gray-600 hover:text-gray-900 font-semibold text-[10px] px-2.5 py-1 rounded border border-gray-255 hover:bg-gray-50 transition-colors cursor-pointer">
+                Détails
+              </button>
+              @if (emp.id !== currentUserId) {
+                @if (emp.actif) {
+                  <button (click)="disable.emit(emp.id)"
+                          class="text-red-600 hover:text-red-700 font-semibold text-[10px] px-2 py-1 rounded border border-gray-250 hover:bg-gray-50 transition-colors cursor-pointer">
+                    Désactiver
+                  </button>
+                }
+              }
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+</div>

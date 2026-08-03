@@ -1,0 +1,77 @@
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+  
+  <!-- Left Column: Departments -->
+  <div class="space-y-4">
+    <div class="flex justify-between items-center pb-2 border-b border-gray-200">
+      <h2 class="text-xs font-bold text-gray-400 uppercase tracking-widest">Départements</h2>
+      <button (click)="addDepartment.emit()"
+              class="text-[11px] font-bold text-gray-900 hover:text-gray-700 transition-colors cursor-pointer">
+        + Ajouter
+      </button>
+    </div>
+    
+    <div class="bg-white border border-gray-200 rounded-lg overflow-hidden shadow-sm">
+      <table class="w-full text-left border-collapse text-xs">
+        <thead>
+          <tr class="bg-gray-50 border-b border-gray-200 text-gray-500 font-semibold text-[10px] uppercase tracking-wider">
+            <th class="px-4 py-2.5">Nom</th>
+            <th class="px-4 py-2.5">Responsable</th>
+            <th class="px-4 py-2.5 text-right">Actions</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-gray-150">
+          @for (dep of departements; track dep.id) {
+            <tr class="hover:bg-gray-50/50 transition-colors">
+              <td class="px-4 py-2.5 font-semibold text-gray-800">
+                {{ dep.nom }}
+                <span class="block text-[10px] text-gray-400 font-normal mt-0.5">{{ getDepDesc(dep) }}</span>
+              </td>
+              <td class="px-4 py-2.5 text-gray-600 font-medium">{{ getDepChef(dep) }}</td>
+              <td class="px-4 py-2.5 text-right space-x-1.5 whitespace-nowrap">
+                <button (click)="editDepartment.emit(dep)" class="text-[10px] font-bold text-gray-600 hover:text-gray-900 transition-colors cursor-pointer">Modifier</button>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Right Column: Leave Types -->
+  <div class="space-y-4">
+    <div class="flex justify-between items-center pb-2 border-b border-gray-200">
+      <h2 class="text-xs font-bold text-gray-400 uppercase tracking-widest">Types de Congés</h2>
+      <button (click)="addType.emit()"
+              class="text-[11px] font-bold text-gray-900 hover:text-gray-700 transition-colors cursor-pointer">
+        + Ajouter
+      </button>
+    </div>
+
+    <div class="bg-white border border-gray-200 rounded-lg overflow-hidden shadow-sm">
+      <table class="w-full text-left border-collapse text-xs">
+        <thead>
+          <tr class="bg-gray-50 border-b border-gray-200 text-gray-500 font-semibold text-[10px] uppercase tracking-wider">
+            <th class="px-4 py-2.5">Nom</th>
+            <th class="px-4 py-2.5">Quota Max</th>
+            <th class="px-4 py-2.5 text-right">Actions</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-gray-150">
+          @for (type of types; track type.id) {
+            <tr class="hover:bg-gray-50/50 transition-colors">
+              <td class="px-4 py-2.5 font-semibold text-gray-800">
+                {{ type.nom || $any(type).libelle }}
+              </td>
+              <td class="px-4 py-2.5 font-bold text-gray-700">{{ $any(type).nombreJours || (type.actif ? 30 : 15) }} jours</td>
+              <td class="px-4 py-2.5 text-right space-x-1.5 whitespace-nowrap">
+                <button (click)="editType.emit(type)" class="text-[10px] font-bold text-gray-600 hover:text-gray-900 transition-colors cursor-pointer">Modifier</button>
+                <button (click)="deleteType.emit(type.id)" class="text-[10px] font-bold text-red-600 hover:text-red-800 transition-colors cursor-pointer">Supprimer</button>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+</div>

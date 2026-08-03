@@ -1,0 +1,142 @@
+<div>
+  <div class="flex justify-between items-center mb-3">
+    <h2 class="text-xs font-bold text-gray-400 uppercase tracking-widest">Mes demandes récentes</h2>
+    @if (personalDemandes.length > 0) {
+      <button (click)="exportExcel.emit()"
+              class="px-3 py-1 bg-emerald-700 hover:bg-emerald-800 text-white font-semibold text-[10px] rounded transition-colors cursor-pointer flex items-center gap-1.5 shadow-sm">
+        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+        </svg>
+        Exporter mes demandes (Excel)
+      </button>
+    }
+  </div>
+  @if (personalDemandes.length === 0) {
+    <div class="bg-white border border-gray-200 rounded-lg p-6 text-center text-xs text-gray-500">
+      Aucune demande soumise pour l'instant.
+    </div>
+  } @else {
+    <!-- Desktop Table -->
+    <div class="hidden sm:block bg-white border border-gray-200 rounded-lg overflow-hidden shadow-sm">
+      <table class="w-full text-left border-collapse text-xs">
+        <thead>
+          <tr class="bg-gray-50 border-b border-gray-200 text-gray-500 font-semibold text-[10px] uppercase tracking-wider">
+            <th class="px-4 py-3">Dates</th>
+            <th class="px-4 py-3">Type</th>
+            <th class="px-4 py-3">Durée</th>
+            <th class="px-4 py-3">Motif / Commentaire</th>
+            <th class="px-4 py-3">Statut</th>
+            <th class="px-4 py-3 text-right">Action</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-gray-150">
+          @for (demande of personalDemandes; track demande.id) {
+            <tr class="hover:bg-gray-50/50 transition-colors">
+              <td class="px-4 py-3">
+                <span class="font-medium text-gray-800">du {{ formatDate(demande.dateDebut) }}</span>
+                <span class="text-gray-400 block text-[10px]">au {{ formatDate(demande.dateFin) }}</span>
+              </td>
+              <td class="px-4 py-3 text-gray-700 font-medium">{{ demande.typeLibelle }}</td>
+              <td class="px-4 py-3 font-bold text-gray-800">{{ demande.nombreJours }} j</td>
+              <td class="px-4 py-3 text-gray-600 font-normal whitespace-normal break-words max-w-[200px]">
+                 @if (demande.motif) {
+                   <button (click)="openMotif.emit(demande.motif)"
+                           class="text-[10px] text-gray-700 bg-gray-50 hover:bg-gray-100 border border-gray-200 rounded px-1.5 py-0.5 font-semibold transition-colors cursor-pointer text-left truncate max-w-[180px]"
+                           title="Cliquez pour lire le motif complet">
+                     {{ demande.motif }}
+                   </button>
+                 } @else {
+                   -
+                 }
+                 @if ($any(demande).justificatifNom) {
+                   <button type="button"
+                      (click)="downloadJustificatif.emit({ id: demande.id, filename: $any(demande).justificatifNom })"
+                      class="inline-flex items-center gap-1 text-[10px] text-gray-500 hover:text-gray-900 bg-gray-50 hover:bg-gray-100 border border-gray-200 rounded px-1.5 py-0.5 mt-1.5 font-semibold transition-colors cursor-pointer text-left"
+                      title="Télécharger le justificatif">
+                     📎 {{ $any(demande).justificatifNom }}
+                   </button>
+                 }
+               </td>
+              <td class="px-4 py-3">
+                <span [ngClass]="getStatusClass(demande.statut)" class="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-semibold border">
+                  {{ getStatusLabel(demande.statut) }}
+                </span>
+                @if (demande.validationManagerNom) {
+                  <span class="block text-[9px] text-gray-400 mt-0.5 italic">Par: {{ demande.validationManagerNom }}</span>
+                }
+                @if (demande.commentaireValidation) {
+                  <button (click)="openValidationMessage.emit(demande.commentaireValidation)"
+                          class="block text-[10px] text-gray-500 hover:text-gray-900 bg-gray-50 hover:bg-gray-100 border border-gray-200 rounded px-1.5 py-0.5 mt-1 font-semibold transition-colors cursor-pointer text-left truncate max-w-[130px]"
+                          title="Cliquez pour lire le message">
+                    💬 {{ demande.commentaireValidation }}
+                  </button>
+                }
+              </td>
+              <td class="px-4 py-3 text-right">
+                @if (canCancel(demande.statut)) {
+                  <button (click)="cancel.emit(demande.id)"
+                          class="text-red-600 hover:text-red-700 font-semibold text-[10px] px-2.5 py-1 rounded border border-gray-250 hover:bg-gray-50 hover:border-red-200 transition-colors cursor-pointer">
+                    Annuler
+                  </button>
+                } @else {
+                  <span class="text-gray-300">-</span>
+                }
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Mobile List -->
+    <div class="sm:hidden space-y-2">
+      @for (demande of personalDemandes; track demande.id) {
+        <div class="bg-white border border-gray-200 rounded-lg p-4 shadow-sm space-y-2">
+          <div class="flex justify-between items-start">
+            <div>
+              <span class="text-xs font-semibold text-gray-800">{{ demande.typeLibelle }}</span>
+              <div class="text-[10px] text-gray-400 mt-0.5">Soumis le : {{ formatDate(demande.dateDemande) }}</div>
+            </div>
+            <span [ngClass]="getStatusClass(demande.statut)" class="px-2 py-0.5 rounded text-[10px] font-bold border">
+              {{ getStatusLabel(demande.statut) }}
+            </span>
+          </div>
+          @if ($any(demande).justificatifNom) {
+            <div class="pt-1 flex justify-start">
+              <button type="button"
+                 (click)="downloadJustificatif.emit({ id: demande.id, filename: $any(demande).justificatifNom })"
+                 class="inline-flex items-center gap-1 text-[10px] text-gray-500 hover:text-gray-900 bg-gray-50 hover:bg-gray-100 border border-gray-200 rounded px-1.5 py-0.5 font-semibold transition-colors cursor-pointer text-left"
+                 title="Télécharger le justificatif">
+                📎 {{ $any(demande).justificatifNom }}
+              </button>
+            </div>
+          }
+          <div class="pt-2 border-t border-gray-100 flex items-center justify-between text-xs">
+            <div>
+              <span class="text-gray-400 block text-[9px] uppercase tracking-wide">Période</span>
+              <span class="text-gray-700 font-medium">du {{ formatDate(demande.dateDebut) }} au {{ formatDate(demande.dateFin) }}</span>
+            </div>
+            <div class="text-right">
+              <span class="text-gray-400 block text-[9px] uppercase tracking-wide">Durée</span>
+              <span class="text-gray-900 font-bold">{{ demande.nombreJours }} j</span>
+            </div>
+          </div>
+          @if (canCancel(demande.statut)) {
+            <button (click)="cancel.emit(demande.id)"
+                    class="w-full py-1.5 border border-red-200 hover:bg-red-50 text-red-600 hover:text-red-700 transition-colors rounded font-semibold text-[10px] cursor-pointer mt-2">
+              Annuler la demande
+            </button>
+          }
+          @if (demande.commentaireValidation) {
+            <button (click)="openValidationMessage.emit(demande.commentaireValidation)"
+                    class="w-full text-left text-[10px] text-gray-600 bg-gray-50 hover:bg-gray-100 p-2.5 rounded border border-gray-150 font-normal mt-2 transition-colors cursor-pointer block">
+              <span class="font-bold text-gray-700 block mb-0.5">💬 Message admin @if(demande.validationManagerNom) { ({{ demande.validationManagerNom }}) } :</span>
+              <span class="truncate block">{{ demande.commentaireValidation }}</span>
+              <span class="text-[9px] text-gray-400 block mt-1 text-right font-medium">Cliquez pour lire...</span>
+            </button>
+          }
+        </div>
+      }
+    </div>
+  }
+</div>

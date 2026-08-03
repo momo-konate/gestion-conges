@@ -1,0 +1,142 @@
+<div class="space-y-6">
+  
+  <!-- HERO HEADER -->
+  <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between pb-5 border-b border-gray-200 gap-4">
+    <div>
+      <h1 class="text-xl font-bold tracking-tight text-gray-900">Espace Congés - {{ facade.user()?.prenom }} {{ facade.user()?.nom }}</h1>
+      <p class="text-xs text-gray-500 mt-0.5">
+        {{ facade.isAdmin() ? 'Administration de l\'organisation et suivi personnel.' : 'Suivi personnel de vos absences.' }}
+      </p>
+    </div>
+    @if (!facade.isAdmin()) {
+      <button (click)="facade.openRequestModal()"
+              class="self-start sm:self-auto px-4 py-2 bg-gray-900 hover:bg-gray-800 text-white font-medium rounded-md transition-colors cursor-pointer text-xs flex items-center gap-1.5 border border-transparent">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 4v16m8-8H4" />
+        </svg>
+        Nouvelle demande
+      </button>
+    }
+  </div>
+
+  <!-- TABS CONTENTS -->
+
+  <!-- TAB 1: PERSONAL -->
+  @if (facade.activeTab() === 'personal') {
+    <div class="space-y-6 animate-fade-in">
+      @if (!facade.isAdmin()) {
+        <app-leave-balances [soldes]="facade.soldes()" [currentYear]="facade.currentYear"></app-leave-balances>
+        <app-personal-history [personalDemandes]="facade.personalDemandes()"
+                              (cancel)="facade.cancelRequest($event)"
+                              (openMotif)="facade.selectedMotif.set($event)"
+                              (openValidationMessage)="facade.selectedValidationMessage.set($event)"
+                              (exportExcel)="facade.exporterMesDemandesExcel()"
+                              (downloadJustificatif)="facade.downloadJustificatif($event.id, $event.filename)"></app-personal-history>
+      }
+    </div>
+  }
+
+  <!-- TAB 2: VALIDATIONS (Admin only) -->
+  @if (facade.activeTab() === 'validation' && facade.isAdmin()) {
+    <div class="space-y-4 animate-fade-in">
+      <app-leave-validation [allDemandes]="facade.allDemandes()"
+                            (approve)="facade.approve($event)"
+                            (reject)="facade.reject($event)"
+                            (openMotif)="facade.selectedMotif.set($event)"
+                            (openValidationMessage)="facade.selectedValidationMessage.set($event)"
+                            (exportPdf)="facade.exporterCongesValides()"
+                            (exportExcel)="facade.exporterToutesDemandesExcel()"
+                            (downloadJustificatif)="facade.downloadJustificatif($event.id, $event.filename)"></app-leave-validation>
+    </div>
+  }
+
+  <!-- TAB 3: EMPLOYEES MANAGEMENT (Admin only) -->
+  @if (facade.activeTab() === 'employees' && facade.isAdmin()) {
+    <div class="space-y-4 animate-fade-in">
+      <app-employee-management [filteredEmployes]="facade.filteredEmployes()"
+                               [searchTerm]="facade.searchTerm()"
+                               [currentUserId]="facade.user()?.id"
+                               (details)="facade.showEmployeeDetails($event)"
+                               (disable)="facade.disableEmployee($event)"
+                               (addEmployee)="facade.openAdminAddModal('employee')"
+                               (searchChange)="facade.searchTerm.set($event)"></app-employee-management>
+    </div>
+  }
+
+  <!-- TAB 4: ORGANISATION (Admin only) -->
+  @if (facade.activeTab() === 'organisation' && facade.isAdmin()) {
+    <div class="space-y-4 animate-fade-in">
+      <app-organisation-management [departements]="facade.departements()"
+                                   [types]="facade.types()"
+                                   (addDepartment)="facade.openAdminAddModal('department')"
+                                   (editDepartment)="facade.openEditDepModal($event)"
+                                   (addType)="facade.openAdminAddModal('type')"
+                                   (editType)="facade.openEditTypeModal($event)"
+                                   (deleteType)="facade.deleteType($event)"></app-organisation-management>
+    </div>
+  }
+
+  <!-- TAB 5: PLANNING -->
+  @if (facade.activeTab() === 'planning') {
+    <div class="space-y-4 animate-fade-in">
+      <app-planning-calendar [calendarDays]="facade.calendarDays()"
+                             [calendarDate]="facade.calendarDate()"
+                             [departements]="facade.departements()"
+                             [selectedCalendarDepId]="facade.selectedCalendarDepId()"
+                             [isAdmin]="facade.isAdmin()"
+                             [calendarDemandes]="facade.calendarDemandes()"
+                             (changeMonth)="facade.changeCalendarMonth($event)"
+                             (changeFilterDep)="facade.selectedCalendarDepId.set($event)"
+                             (openMotif)="facade.selectedMotif.set($event)"></app-planning-calendar>
+    </div>
+  }
+
+  <!-- DEMANDE MODAL -->
+  @if (facade.isModalOpen()) {
+    <app-demande-modal [employeId]="facade.employeId() || facade.user()!.id"
+                       (close)="facade.closeRequestModal()"
+                       (success)="facade.onRequestSuccess()"></app-demande-modal>
+  }
+
+  <!-- EMPLOYEE DETAILS MODAL -->
+  @if (facade.selectedEmployeeDetail()) {
+    <app-employee-details-modal [employeeDetail]="facade.selectedEmployeeDetail()"
+                                 [currentEmployeeSolde]="facade.currentEmployeeSolde()"
+                                 [editingSolde]="facade.editingSolde()"
+                                 [newJoursAcquis]="facade.newJoursAcquis()"
+                                 [currentYear]="facade.currentYear"
+                                 (close)="facade.selectedEmployeeDetail.set(null)"
+                                 (saveSolde)="facade.saveEmployeeSolde($event)"
+                                 (startEditingSolde)="facade.startEditingSolde()"
+                                 (cancelEditingSolde)="facade.editingSolde.set(false)"
+                                 (newJoursAcquisChange)="facade.newJoursAcquis.set($event)"></app-employee-details-modal>
+  }
+
+  <!-- ADMIN ADD FORM MODAL -->
+  @if (facade.adminModalType() !== '') {
+    <app-admin-form-modal [adminModalType]="facade.adminModalType()"
+                          [employeeForm]="facade.employeeForm"
+                          [depForm]="facade.depForm"
+                          [typeForm]="facade.typeForm"
+                          [departements]="facade.departements()"
+                          (close)="facade.closeAdminModal()"
+                          (submitEmployee)="facade.submitEmployee()"
+                          (submitDepartment)="facade.submitDepartment()"
+                          (submitType)="facade.submitType()"></app-admin-form-modal>
+  }
+
+  <!-- VALIDATION MESSAGE POPUP MODAL -->
+  @if (facade.selectedValidationMessage()) {
+    <app-text-modal title="Message de l'administration"
+                    [message]="facade.selectedValidationMessage()"
+                    (close)="facade.selectedValidationMessage.set(null)"></app-text-modal>
+  }
+
+  <!-- MOTIF POPUP MODAL -->
+  @if (facade.selectedMotif()) {
+    <app-text-modal title="Motif de la demande"
+                    [message]="facade.selectedMotif()"
+                    (close)="facade.selectedMotif.set(null)"></app-text-modal>
+  }
+
+</div>

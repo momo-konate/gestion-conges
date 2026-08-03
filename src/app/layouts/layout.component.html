@@ -1,0 +1,169 @@
+<div class="min-h-screen bg-gray-50 flex flex-col md:flex-row text-gray-900 font-sans antialiased">
+  
+  <!-- SIDEBAR - DESKTOP ONLY -->
+  <aside class="hidden md:flex md:w-60 bg-white border-r border-gray-200 flex-col h-screen sticky top-0 shrink-0 z-30">
+    <!-- Logo -->
+    <div class="h-14 flex items-center px-6 border-b border-gray-200">
+      <span class="text-sm font-bold tracking-tight text-gray-900 flex items-center gap-2">
+        <svg class="w-4 h-4 text-gray-900" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+        </svg>
+        SunuCongé
+      </span>
+    </div>
+
+    <!-- Profil -->
+    <div class="p-4 border-b border-gray-100 bg-gray-50/50">
+      <div class="flex items-center gap-3">
+        <div class="overflow-hidden">
+          <h4 class="font-medium text-xs text-gray-900 truncate">{{ user()?.prenom }} {{ user()?.nom }}</h4>
+          <span class="text-[10px] text-gray-500 font-normal">
+            {{ user()?.role === 'ADMIN' ? 'Responsable / Admin' : 'Collaborateur' }}
+          </span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Navigation Links -->
+    <nav class="flex-1 px-3 py-4 space-y-1 overflow-y-auto">
+      @if (user()?.role !== 'ADMIN') {
+        <a (click)="setActiveTab('personal')" [routerLink]="['/dashboard']"
+           [ngClass]="{'bg-gray-100 text-gray-900 font-semibold': activeTab() === 'personal', 'text-gray-600 hover:bg-gray-50 hover:text-gray-950': activeTab() !== 'personal'}"
+           class="flex items-center gap-2.5 px-3 py-2 rounded-md text-xs transition-colors cursor-pointer">
+          <svg class="w-4 h-4 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
+          </svg>
+          Mon suivi
+        </a>
+      }
+
+      <a (click)="setActiveTab('planning')" [routerLink]="['/dashboard']"
+         [ngClass]="{'bg-gray-100 text-gray-900 font-semibold': activeTab() === 'planning', 'text-gray-600 hover:bg-gray-50 hover:text-gray-950': activeTab() !== 'planning'}"
+         class="flex items-center gap-2.5 px-3 py-2 rounded-md text-xs transition-colors cursor-pointer">
+        <svg class="w-4 h-4 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+        </svg>
+        Planning
+      </a>
+
+      @if (user()?.role === 'ADMIN') {
+        <a (click)="setActiveTab('validation')" [routerLink]="['/dashboard']"
+           [ngClass]="{'bg-gray-100 text-gray-900 font-semibold': activeTab() === 'validation', 'text-gray-600 hover:bg-gray-50 hover:text-gray-950': activeTab() !== 'validation'}"
+           class="flex items-center gap-2.5 px-3 py-2 rounded-md text-xs transition-colors cursor-pointer">
+          <svg class="w-4 h-4 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+          </svg>
+          Validations
+        </a>
+
+        <a (click)="setActiveTab('employees')" [routerLink]="['/dashboard']"
+           [ngClass]="{'bg-gray-100 text-gray-900 font-semibold': activeTab() === 'employees', 'text-gray-600 hover:bg-gray-50 hover:text-gray-950': activeTab() !== 'employees'}"
+           class="flex items-center gap-2.5 px-3 py-2 rounded-md text-xs transition-colors cursor-pointer">
+          <svg class="w-4 h-4 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a3 3 0 11-6 0 3 3 0 016 0z" />
+          </svg>
+          Collaborateurs
+        </a>
+
+        <a (click)="setActiveTab('organisation')" [routerLink]="['/dashboard']"
+           [ngClass]="{'bg-gray-100 text-gray-900 font-semibold': activeTab() === 'organisation', 'text-gray-600 hover:bg-gray-50 hover:text-gray-950': activeTab() !== 'organisation'}"
+           class="flex items-center gap-2.5 px-3 py-2 rounded-md text-xs transition-colors cursor-pointer">
+          <svg class="w-4 h-4 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
+          </svg>
+          Départements & Motifs
+        </a>
+      }
+    </nav>
+
+    <!-- Footer / Deconnexion -->
+    <div class="p-3 border-t border-gray-200">
+      <button (click)="logout()"
+              class="flex w-full items-center gap-2.5 px-3 py-2 rounded-md text-xs text-gray-500 hover:bg-gray-50 hover:text-red-600 transition-colors cursor-pointer font-medium">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" />
+        </svg>
+        Se déconnecter
+      </button>
+    </div>
+  </aside>
+
+  <!-- BOTTOM NAVIGATION - MOBILE ONLY -->
+  <div class="md:hidden fixed bottom-0 left-0 right-0 bg-white border-t border-gray-200 z-40 shadow-sm">
+    <div class="flex justify-around items-center h-14 px-2 overflow-x-auto scrollbar-none">
+      @if (user()?.role !== 'ADMIN') {
+        <a (click)="setActiveTab('personal')" [routerLink]="['/dashboard']"
+           [ngClass]="{'text-gray-950 font-semibold': activeTab() === 'personal', 'text-gray-500': activeTab() !== 'personal'}"
+           class="flex flex-col items-center justify-center transition-all w-16 shrink-0 cursor-pointer">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
+          </svg>
+          <span class="text-[8px] mt-0.5">Mon suivi</span>
+        </a>
+      }
+
+      <a (click)="setActiveTab('planning')" [routerLink]="['/dashboard']"
+         [ngClass]="{'text-gray-950 font-semibold': activeTab() === 'planning', 'text-gray-500': activeTab() !== 'planning'}"
+         class="flex flex-col items-center justify-center transition-all w-16 shrink-0 cursor-pointer">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+        </svg>
+        <span class="text-[8px] mt-0.5">Planning</span>
+      </a>
+
+      @if (user()?.role === 'ADMIN') {
+        <a (click)="setActiveTab('validation')" [routerLink]="['/dashboard']"
+           [ngClass]="{'text-gray-950 font-semibold': activeTab() === 'validation', 'text-gray-500': activeTab() !== 'validation'}"
+           class="flex flex-col items-center justify-center transition-all w-16 shrink-0 cursor-pointer">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+          </svg>
+          <span class="text-[8px] mt-0.5">Validations</span>
+        </a>
+
+        <a (click)="setActiveTab('employees')" [routerLink]="['/dashboard']"
+           [ngClass]="{'text-gray-950 font-semibold': activeTab() === 'employees', 'text-gray-500': activeTab() !== 'employees'}"
+           class="flex flex-col items-center justify-center transition-all w-16 shrink-0 cursor-pointer">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a3 3 0 11-6 0 3 3 0 016 0z" />
+          </svg>
+          <span class="text-[8px] mt-0.5">Collab.</span>
+        </a>
+
+        <a (click)="setActiveTab('organisation')" [routerLink]="['/dashboard']"
+           [ngClass]="{'text-gray-950 font-semibold': activeTab() === 'organisation', 'text-gray-500': activeTab() !== 'organisation'}"
+           class="flex flex-col items-center justify-center transition-all w-16 shrink-0 cursor-pointer">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
+          </svg>
+          <span class="text-[8px] mt-0.5">Orga.</span>
+        </a>
+      }
+
+      <button (click)="logout()"
+              class="flex flex-col items-center justify-center text-gray-500 transition-all w-16 shrink-0 cursor-pointer">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" />
+        </svg>
+        <span class="text-[8px] mt-0.5">Quitter</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- MAIN CONTAINER -->
+  <div class="flex-1 flex flex-col min-w-0 pb-14 md:pb-0 overflow-y-auto h-screen">
+    <!-- HEADER -->
+    <header class="h-14 bg-white border-b border-gray-200 flex items-center justify-between px-4 sm:px-6 z-20 sticky top-0">
+      <span class="text-sm font-bold text-gray-900 md:hidden">
+        SunuCongé
+      </span>
+      <div class="hidden md:block"></div>
+    </header>
+
+    <!-- CONTENT -->
+    <main class="flex-1 p-4 sm:p-6 md:p-8 max-w-5xl w-full mx-auto">
+      <router-outlet></router-outlet>
+    </main>
+  </div>
+
+</div>

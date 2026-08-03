@@ -1,0 +1,110 @@
+<div class="space-y-4">
+  <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+    <div>
+      <h2 class="text-xs font-bold text-gray-400 uppercase tracking-widest">Planning Collaboratif</h2>
+      @if (!isAdmin) {
+        <span class="text-[10px] text-gray-500 font-semibold block mt-0.5">Absences des collègues du département</span>
+      } @else {
+        <span class="text-[10px] text-gray-500 font-semibold block mt-0.5">Vue globale des absences par service</span>
+      }
+    </div>
+
+    <!-- Controls (Month Switcher & Filters) -->
+    <div class="flex items-center gap-2 self-start sm:self-center">
+      @if (isAdmin) {
+        <select [value]="selectedCalendarDepId ?? ''" 
+                (change)="onFilterChange($event)"
+                class="px-2.5 py-1.5 bg-white border border-gray-250 hover:border-gray-950 rounded focus:outline-none transition-colors text-xs text-gray-800 cursor-pointer">
+          <option value="">Tous les départements</option>
+          @for (dep of departements; track dep.id) {
+            <option [value]="dep.id">{{ dep.nom }}</option>
+          }
+        </select>
+      }
+
+      <div class="inline-flex rounded border border-gray-250 bg-white p-0.5 overflow-hidden">
+        <button (click)="changeMonth.emit(-1)" class="p-1 text-gray-600 hover:text-gray-900 hover:bg-gray-50 rounded transition-colors cursor-pointer">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
+          </svg>
+        </button>
+        <span class="px-2.5 py-1 text-xs font-bold text-gray-800 uppercase select-none min-w-[120px] text-center self-center">
+          {{ getCalendarMonthLabel() }}
+        </span>
+        <button (click)="changeMonth.emit(1)" class="p-1 text-gray-600 hover:text-gray-900 hover:bg-gray-50 rounded transition-colors cursor-pointer">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Calendar Grid Card -->
+  <div class="bg-white border border-gray-200 rounded-lg overflow-hidden shadow-sm p-4 sm:p-5">
+    <!-- Weekday headers -->
+    <div class="grid grid-cols-7 gap-1.5 text-center text-[10px] font-bold text-gray-400 uppercase tracking-wider mb-2">
+      <div>Lun</div>
+      <div>Mar</div>
+      <div>Mer</div>
+      <div>Jeu</div>
+      <div>Ven</div>
+      <div>Sam</div>
+      <div>Dim</div>
+    </div>
+
+    <!-- Calendar days grid -->
+    <div class="grid grid-cols-7 gap-1.5">
+      @for (day of calendarDays; track day.date.getTime()) {
+        <div class="min-h-[90px] border border-gray-150 rounded p-1.5 flex flex-col justify-between transition-colors bg-white"
+             [ngClass]="{
+               'bg-gray-50/50 opacity-60': !day.isCurrentMonth,
+               'border-gray-300 ring-1 ring-gray-200 bg-slate-50/20': isToday(day.date)
+             }">
+          <!-- Day number header -->
+          <div class="flex justify-between items-center mb-1">
+            <span class="text-[10px] font-bold"
+                  [ngClass]="{
+                    'text-gray-400': !day.isCurrentMonth,
+                    'text-gray-900': day.isCurrentMonth && !isToday(day.date),
+                    'text-white bg-gray-900 px-1.5 py-0.5 rounded font-black': isToday(day.date)
+                  }">
+              {{ day.date.getDate() }}
+            </span>
+            @if (isToday(day.date)) {
+              <span class="text-[8px] font-bold text-gray-500 uppercase tracking-widest select-none">Auj</span>
+            }
+          </div>
+
+          <!-- Events inside day -->
+          <div class="flex-1 space-y-1 overflow-y-auto max-h-[70px] scrollbar-none">
+            @for (dem of getDemandesForDay(day.date); track dem.id) {
+              <div class="px-1.5 py-0.5 text-[8px] font-bold rounded border truncate cursor-pointer transition-colors block text-left"
+                   (click)="openMotif.emit('Congé de ' + dem.employeNomComplet + ' (' + dem.typeLibelle + ') du ' + formatDate(dem.dateDebut) + ' au ' + formatDate(dem.dateFin) + '. (Le motif est masqué pour confidentialité)')"
+                   [ngClass]="{
+                     'bg-emerald-50 text-emerald-700 border-emerald-200 hover:bg-emerald-100/70': dem.statut === 'APPROUVEE',
+                     'bg-amber-50 text-amber-700 border-amber-200 hover:bg-amber-100/70': dem.statut === 'EN_ATTENTE'
+                   }"
+                   [title]="dem.employeNomComplet + ' - ' + dem.typeLibelle + ' (' + getStatusLabel(dem.statut) + ')'">
+                {{ dem.employeNomComplet }} ({{ dem.typeLibelle }})
+              </div>
+            }
+          </div>
+        </div>
+      }
+    </div>
+
+    <!-- Legend -->
+    <div class="mt-4 pt-3 border-t border-gray-100 flex items-center justify-end gap-4 text-[10px] font-semibold text-gray-500">
+      <span class="flex items-center gap-1.5">
+        <span class="w-2.5 h-2.5 rounded bg-emerald-50 border border-emerald-200 inline-block"></span>
+        Congés Validés
+      </span>
+      <span class="flex items-center gap-1.5">
+        <span class="w-2.5 h-2.5 rounded bg-amber-50 border border-amber-200 inline-block"></span>
+        Congés En Attente
+      </span>
+    </div>
+
+  </div>
+</div>

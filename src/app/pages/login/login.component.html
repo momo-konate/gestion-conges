@@ -1,0 +1,64 @@
+<div class="min-h-screen bg-gray-50 flex items-center justify-center p-4 antialiased">
+  <div class="w-full max-w-sm bg-white border border-gray-200 rounded-lg shadow-sm p-6 sm:p-8">
+    
+    <!-- Header -->
+    <div class="mb-6">
+      <div class="flex items-center gap-2 mb-2">
+        <svg class="w-5 h-5 text-gray-900" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+        </svg>
+        <span class="text-sm font-bold tracking-tight text-gray-900">SunuCongé</span>
+      </div>
+      <h2 class="text-lg font-bold text-gray-900">Se connecter à votre espace</h2>
+      <p class="text-xs text-gray-500 mt-1">Saisissez vos identifiants professionnels pour continuer.</p>
+    </div>
+
+    <!-- Form -->
+    <form [formGroup]="loginForm" (ngSubmit)="onSubmit()" class="space-y-4">
+      <div>
+        <label for="email" class="block text-[11px] font-medium uppercase text-gray-500 tracking-wider mb-1">Email</label>
+        <input type="email" id="email" formControlName="email"
+               placeholder="nom.prenom@entreprise.com"
+               class="w-full px-3 py-2 bg-white border border-gray-200 rounded-md focus:border-gray-900 focus:ring-0 focus:outline-none transition-colors text-xs text-gray-900 placeholder:text-gray-400" />
+        @if (loginForm.get('email')?.touched && loginForm.get('email')?.invalid) {
+          <span class="text-[10px] text-red-500 mt-1 block font-medium">Saisissez une adresse email valide.</span>
+        }
+      </div>
+
+      <div>
+        <div class="flex justify-between items-center mb-1">
+          <label for="password" class="block text-[11px] font-medium uppercase text-gray-500 tracking-wider">Mot de passe</label>
+        </div>
+        <input type="password" id="password" formControlName="motDePasse"
+               placeholder="••••••••"
+               class="w-full px-3 py-2 bg-white border border-gray-200 rounded-md focus:border-gray-900 focus:ring-0 focus:outline-none transition-colors text-xs text-gray-900 placeholder:text-gray-400" />
+        @if (loginForm.get('motDePasse')?.touched && loginForm.get('motDePasse')?.invalid) {
+          <span class="text-[10px] text-red-500 mt-1 block font-medium">Mot de passe requis (min. 8 caractères).</span>
+        }
+      </div>
+
+      @if (errorMessage()) {
+        <div class="p-3 bg-red-50 border border-red-200 text-red-700 text-xs rounded-md flex gap-2 items-start mt-2">
+          <svg class="w-4 h-4 mt-0.5 shrink-0 text-red-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+          </svg>
+          <span>{{ errorMessage() }}</span>
+        </div>
+      }
+
+      <button type="submit" [disabled]="loginForm.invalid || isLoading()"
+              class="w-full py-2 bg-gray-900 text-white text-xs font-semibold rounded-md hover:bg-gray-800 transition-colors disabled:opacity-50 cursor-pointer mt-4 flex items-center justify-center gap-2 border border-transparent">
+        @if (isLoading()) {
+          <svg class="animate-spin h-4 w-4 text-white" fill="none" viewBox="0 0 24 24">
+            <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+            <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+          </svg>
+          Connexion...
+        } @else {
+          Se connecter
+        }
+      </button>
+
+    </form>
+  </div>
+</div>
