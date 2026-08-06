@@ -1,59 +1,58 @@
-# GestionConges
+# Gestion des Conges
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 21.2.19.
+## Description du projet
+Application web de gestion des demandes de congés pour les employés et managers. Elle permet la soumission, le suivi, la validation et l'administration des demandes de congés, des soldes et des départements.
 
-## Development server
+## Technologies utilisées
+- Frontend : Angular 19, TypeScript, Vitest, Nginx
+- Backend : Java 17, Spring Boot 3, Spring Security (JWT), Spring Data JPA, H2 Database
+- CI/CD & Conteneurisation : Jenkins, Docker, Git
 
-To start a local development server, run:
+## Prérequis
+- Node.js (v20 ou supérieur) et npm
+- Java JDK 17
+- Maven 3.8+
+- Docker Desktop
+- Jenkins avec exécuteur configuré
 
+## Comment lancer l'application
+
+### Lancer le Backend (Spring Boot)
 ```bash
-ng serve
+cd backend
+./mvnw spring-boot:run
+```
+L'API backend est accessible sur http://localhost:8087.
+
+### Lancer le Frontend (Angular)
+```bash
+npm install
+npm start
+```
+L'application frontend est accessible sur http://localhost:4200.
+
+## Comment construire l'image Docker
+
+### Construire l'image Frontend
+```bash
+docker build -t mon-app-frontend:latest -f ./Dockerfile .
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
-
-## Code scaffolding
-
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
-
+### Construire l'image Backend
 ```bash
-ng generate component component-name
+cd backend
+./mvnw package -DskipTests
+docker build -t mon-app-backend:latest -f ./Dockerfile .
 ```
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
-
+### Exécuter via Docker Compose
 ```bash
-ng generate --help
+docker-compose up --build
 ```
 
-## Building
-
-To build the project run:
-
-```bash
-ng build
-```
-
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+## Comment exécuter le pipeline Jenkins
+1. Ouvrir Jenkins sur http://localhost:8080.
+2. Créer ou sélectionner le job de type Pipeline `gestion-conges`.
+3. Configurer le dépôt Git avec l'URL du projet et cibler la branche `ci/cd-&-Docker-branch`.
+4. Spécifier le chemin du fichier de pipeline : `Jenkinsfile`.
+5. Clic sur Lancer le build (Build Now).
