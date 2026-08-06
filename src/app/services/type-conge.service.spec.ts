@@ -66,7 +66,7 @@ describe('TypeCongeService', () => {
   });
 
   it('should create type conge and notify', () => {
-    const request = { libelle: 'SICK', description: 'Maladie' };
+    const request = { libelle: 'SICK', nombreJours: 25, description: 'Maladie' };
     const response: ApiResponse = { id: 2, nom: 'SICK', prenom: '', email: '', telephone: '', actif: true, role: 'EMPLOYE' };
 
     service.creer(request).subscribe(data => {
@@ -82,7 +82,7 @@ describe('TypeCongeService', () => {
   });
 
   it('should modifier type conge and notify', () => {
-    const request = { libelle: 'SICK UPDATED', description: 'Maladie' };
+    const request = { libelle: 'SICK UPDATED', nombreJours: 25, description: 'Maladie' };
     const response: ApiResponse = { id: 1, nom: 'SICK', prenom: '', email: '', telephone: '', actif: true, role: 'EMPLOYE' };
 
     service.modifier(1, request).subscribe(data => {

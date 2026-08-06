@@ -112,8 +112,8 @@ describe('EmployeService', () => {
   });
 
   it('should create employe and notify', () => {
-    const request = { id: 1, poste: 'Designer' };
-    const response: ApiResponse = { id: 1, nom: 'Jean', prenom: 'Paul', email: 'paul@email.com', telephone: '', actif: true, role: 'EMPLOYE' };
+    const request: EmployeRequest = { poste: 'Designer', sexe: 'M', dateNaissance: '1990-01-01', dateEmbauche: '2020-01-01', utilisateurId: 1, departementId: 1 };
+    const response: EmployeResponse = { id: 1, poste: 'Designer', sexe: 'M', dateNaissance: '1990-01-01', dateEmbauche: '2020-01-01', utilisateurId: 1, departementId: 1, nomComplet: 'Jean Paul', departementNom: 'IT' };
 
     service.creerEmploye(request).subscribe(data => {
       expect(data).toEqual(response);
@@ -124,12 +124,12 @@ describe('EmployeService', () => {
     expect(req.request.body).toEqual(request);
     req.flush(response);
 
-    expect(notificationMock.success).toHaveBeenCalledWith('Profil collaborateur créé.');
+    expect(notificationMock.success).toHaveBeenCalledWith('Profil collaborateur créé avec succès.');
   });
 
   it('should modify employe and notify', () => {
-    const request: ApiRequest = { nom: 'Dupont', prenom: 'Jean-Pierre', email: 'jean.dupont@email.com', motDePasse: 'pass', telephone: '123', role: 'EMPLOYE' };
-    const response: ApiResponse = { id: 1, ...request, actif: true };
+    const request: EmployeRequest = { poste: 'Lead Designer', sexe: 'M', dateNaissance: '1990-01-01', dateEmbauche: '2020-01-01', utilisateurId: 1, departementId: 1 };
+    const response: EmployeResponse = { id: 1, ...request, nomComplet: 'Jean Paul', departementNom: 'IT' };
 
     service.modifier(1, request).subscribe(data => {
       expect(data).toEqual(response);
