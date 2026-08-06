@@ -70,8 +70,8 @@ pipeline {
         }
 
        
-        // STAGE 4 : Nettoyage des images Docker locales
-       
+        // STAGE 4 : Nettoyage des images Docker locales (désactivé)
+        /*
         stage('Cleanup') {
             steps {
                 echo '=== Stage 4 : Nettoyage des images Docker locales ==='
@@ -82,6 +82,7 @@ pipeline {
                 sh "\"${DOCKER_BIN}\" image prune -f || true"
             }
         }
+        */
     }
 
    
