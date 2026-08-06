@@ -46,9 +46,9 @@ class EmployeServiceTest {
 
     @BeforeEach
     void setUp() {
-        mockUtilisateur = Utilisateur.builder().id(1L).email("user@test.com").nom("Dupont").prenom("Jean").build();
-        mockDepartement = Departement.builder().id(10L).nom("Informatique").build();
-        mockManager = Employe.builder().id(100L).build();
+        mockUtilisateur = Utilisateur.builder().id(1L).email("moussa@email.com").nom("Diallo").prenom("Moussa").build();
+        mockDepartement = Departement.builder().id(10L).nom("IT").build();
+        mockManager = Employe.builder().id(100L).utilisateur(Utilisateur.builder().id(9L).prenom("Cheikh").nom("Gueye").build()).build();
     }
 
     @Test

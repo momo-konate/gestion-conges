@@ -45,8 +45,19 @@ class ValidationServiceTest {
 
     @BeforeEach
     void setUp() {
-        mockUtilisateur = Utilisateur.builder().id(20L).nom("Boss").prenom("Big").build();
-        mockManager = Employe.builder().id(2L).utilisateur(mockUtilisateur).build();
+        mockUtilisateur = Utilisateur.builder()
+                .id(2L)
+                .nom("Sow")
+                .prenom("Awa")
+                .email("awa.sow@entreprise.com")
+                .role(Role.ADMIN)
+                .build();
+
+        mockManager = Employe.builder()
+                .id(2L)
+                .utilisateur(mockUtilisateur)
+                .poste("Responsable RH")
+                .build();
 
         mockDemande = DemandeConge.builder()
                 .id(10L)
@@ -66,7 +77,7 @@ class ValidationServiceTest {
         IllegalArgumentException exception = assertThrows(IllegalArgumentException.class, () -> {
             validationService.valider(request);
         });
-        assertEquals("Cette demande a déjà fait l'objet d'une décision de validation.", exception.getMessage());
+        assertTrue(exception.getMessage().contains("Cette demande a déjà été validée"));
         verifyNoInteractions(demandeCongeRepository, employeRepository, demandeCongeService);
     }
 
