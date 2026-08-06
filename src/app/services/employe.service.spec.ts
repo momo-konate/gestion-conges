@@ -2,7 +2,7 @@ import { TestBed } from '@angular/core/testing';
 import { HttpClientTestingModule, HttpTestingController } from '@angular/common/http/testing';
 import { EmployeService } from './employe.service';
 import { NotificationService } from './notification.service';
-import { Request as ApiRequest, Response as ApiResponse } from '../models/conge.models';
+import { UserRequest, UserResponse, EmployeRequest, EmployeResponse } from '../models/conge.models';
 import { describe, beforeEach, afterEach, it, expect, vi } from 'vitest';
 
 describe('EmployeService', () => {
@@ -39,7 +39,7 @@ describe('EmployeService', () => {
   });
 
   it('should list all users and update employes signal', () => {
-    const dummyUsers: ApiResponse[] = [
+    const dummyUsers: UserResponse[] = [
       { id: 1, nom: 'Dupont', prenom: 'Jean', email: 'jean.dupont@email.com', telephone: '1234567890', actif: true, role: 'EMPLOYE' }
     ];
 
@@ -71,7 +71,7 @@ describe('EmployeService', () => {
   });
 
   it('should list employes by manager and update signal', () => {
-    const dummyUsers: ApiResponse[] = [
+    const dummyUsers: UserResponse[] = [
       { id: 2, nom: 'Martin', prenom: 'Sophie', email: 'sophie.martin@email.com', telephone: '0987654321', actif: true, role: 'EMPLOYE' }
     ];
 
@@ -87,7 +87,7 @@ describe('EmployeService', () => {
   });
 
   it('should get employe by id', () => {
-    const dummyUser: ApiResponse = { id: 1, nom: 'Dupont', prenom: 'Jean', email: 'jean.dupont@email.com', telephone: '1234567890', actif: true, role: 'EMPLOYE' };
+    const dummyUser: UserResponse = { id: 1, nom: 'Dupont', prenom: 'Jean', email: 'jean.dupont@email.com', telephone: '1234567890', actif: true, role: 'EMPLOYE' };
 
     service.getById(1).subscribe(data => {
       expect(data).toEqual(dummyUser);
@@ -99,7 +99,7 @@ describe('EmployeService', () => {
   });
 
   it('should create user', () => {
-    const request: ApiRequest = { nom: 'Dupont', prenom: 'Jean', email: 'jean.dupont@email.com', motDePasse: 'pass', telephone: '123', role: 'EMPLOYE' };
+    const request: UserRequest = { nom: 'Dupont', prenom: 'Jean', email: 'jean.dupont@email.com', motDePasse: 'pass', telephone: '123', role: 'EMPLOYE' };
 
     service.creerUtilisateur(request).subscribe(data => {
       expect(data).toEqual(request);
@@ -160,6 +160,6 @@ describe('EmployeService', () => {
     expect(req.request.method).toBe('PUT');
     req.flush({});
 
-    expect(notificationMock.success).toHaveBeenCalledWith('Statut utilisateur modifié.');
+    expect(notificationMock.success).toHaveBeenCalledWith('Statut de l\'utilisateur modifié.');
   });
 });
