@@ -5,6 +5,7 @@ import apiprojet.apigestiondeconge.entity.Employe;
 import apiprojet.apigestiondeconge.entity.SoldeConge;
 import apiprojet.apigestiondeconge.repository.EmployeRepository;
 import apiprojet.apigestiondeconge.repository.SoldeCongeRepository;
+import apiprojet.apigestiondeconge.service.impl.SoldeCongeServiceImpl;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
@@ -27,7 +28,7 @@ class SoldeCongeServiceTest {
     private EmployeRepository employeRepository;
 
     @InjectMocks
-    private SoldeCongeService soldeCongeService;
+    private SoldeCongeServiceImpl soldeCongeService;
 
     @Test
     void testCreer_SoldeAlreadyExists_ThrowsException() {

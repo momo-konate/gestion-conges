@@ -7,6 +7,7 @@ import apiprojet.apigestiondeconge.entity.Utilisateur;
 import apiprojet.apigestiondeconge.repository.DepartementRepository;
 import apiprojet.apigestiondeconge.repository.EmployeRepository;
 import apiprojet.apigestiondeconge.repository.UtilisateurRepository;
+import apiprojet.apigestiondeconge.service.impl.EmployeServiceImpl;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -36,7 +37,7 @@ class EmployeServiceTest {
     private DepartementRepository departementRepository;
 
     @InjectMocks
-    private EmployeService employeService;
+    private EmployeServiceImpl employeService;
 
     private Utilisateur mockUtilisateur;
     private Departement mockDepartement;

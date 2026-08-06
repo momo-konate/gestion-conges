@@ -6,6 +6,7 @@ import apiprojet.apigestiondeconge.entity.*;
 import apiprojet.apigestiondeconge.repository.DemandeCongeRepository;
 import apiprojet.apigestiondeconge.repository.EmployeRepository;
 import apiprojet.apigestiondeconge.repository.TypeCongeRepository;
+import apiprojet.apigestiondeconge.service.impl.DemandeCongeServiceImpl;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -36,7 +37,7 @@ class DemandeCongeServiceTest {
     private SoldeCongeService soldeCongeService;
 
     @InjectMocks
-    private DemandeCongeService demandeCongeService;
+    private DemandeCongeServiceImpl demandeCongeService;
 
     private Employe mockEmploye;
     private TypeConge mockTypeConge;

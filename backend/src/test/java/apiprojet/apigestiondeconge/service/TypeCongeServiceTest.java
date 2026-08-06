@@ -5,6 +5,7 @@ import apiprojet.apigestiondeconge.entity.DemandeConge;
 import apiprojet.apigestiondeconge.entity.TypeConge;
 import apiprojet.apigestiondeconge.repository.DemandeCongeRepository;
 import apiprojet.apigestiondeconge.repository.TypeCongeRepository;
+import apiprojet.apigestiondeconge.service.impl.TypeCongeServiceImpl;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
@@ -30,7 +31,7 @@ class TypeCongeServiceTest {
     private DemandeCongeRepository demandeCongeRepository;
 
     @InjectMocks
-    private TypeCongeService typeCongeService;
+    private TypeCongeServiceImpl typeCongeService;
 
     @Test
     void testCreer_Success() {

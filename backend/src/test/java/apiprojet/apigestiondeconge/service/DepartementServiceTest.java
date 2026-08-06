@@ -3,6 +3,7 @@ package apiprojet.apigestiondeconge.service;
 import apiprojet.apigestiondeconge.dto.DepartementDto;
 import apiprojet.apigestiondeconge.entity.Departement;
 import apiprojet.apigestiondeconge.repository.DepartementRepository;
+import apiprojet.apigestiondeconge.service.impl.DepartementServiceImpl;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
@@ -24,7 +25,7 @@ class DepartementServiceTest {
     private DepartementRepository departementRepository;
 
     @InjectMocks
-    private DepartementService departementService;
+    private DepartementServiceImpl departementService;
 
     @Test
     void testCreer_Success() {

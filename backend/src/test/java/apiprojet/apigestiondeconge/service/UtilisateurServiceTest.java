@@ -6,6 +6,7 @@ import apiprojet.apigestiondeconge.dto.UtilisateurDto;
 import apiprojet.apigestiondeconge.entity.Role;
 import apiprojet.apigestiondeconge.entity.Utilisateur;
 import apiprojet.apigestiondeconge.repository.UtilisateurRepository;
+import apiprojet.apigestiondeconge.service.impl.UtilisateurServiceImpl;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
@@ -30,7 +31,7 @@ class UtilisateurServiceTest {
     private PasswordEncoder passwordEncoder;
 
     @InjectMocks
-    private UtilisateurService utilisateurService;
+    private UtilisateurServiceImpl utilisateurService;
 
     @Test
     void testCreer_EmailAlreadyExists_ThrowsException() {

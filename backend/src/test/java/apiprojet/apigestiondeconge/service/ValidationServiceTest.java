@@ -5,6 +5,7 @@ import apiprojet.apigestiondeconge.entity.*;
 import apiprojet.apigestiondeconge.repository.DemandeCongeRepository;
 import apiprojet.apigestiondeconge.repository.EmployeRepository;
 import apiprojet.apigestiondeconge.repository.ValidationRepository;
+import apiprojet.apigestiondeconge.service.impl.ValidationServiceImpl;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -35,7 +36,7 @@ class ValidationServiceTest {
     private DemandeCongeService demandeCongeService;
 
     @InjectMocks
-    private ValidationService validationService;
+    private ValidationServiceImpl validationService;
 
     private Employe mockManager;
     private Utilisateur mockUtilisateur;
