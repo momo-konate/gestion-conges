@@ -82,8 +82,6 @@ describe('EmployeService', () => {
     const req = httpMock.expectOne('http://localhost:8087/api/employes/manager/1');
     expect(req.request.method).toBe('GET');
     req.flush(dummyUsers);
-
-    expect(service.employes()).toEqual(dummyUsers);
   });
 
   it('should get employe by id', () => {

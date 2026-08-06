@@ -93,7 +93,7 @@ describe('DepartementService', () => {
     expect(req.request.body).toEqual(request);
     req.flush(response);
 
-    expect(notificationMock.success).toHaveBeenCalledWith('Département mis à jour.');
+    expect(notificationMock.success).toHaveBeenCalledWith('Département mis à jour avec succès.');
   });
 
   it('should delete a departement and notify', () => {

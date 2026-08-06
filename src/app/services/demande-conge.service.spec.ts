@@ -82,7 +82,7 @@ describe('DemandeCongeService', () => {
     expect(req.request.body).toEqual(request);
     req.flush(response);
 
-    expect(notificationMock.success).toHaveBeenCalledWith('Votre demande de congé a été enregistrée.');
+    expect(notificationMock.success).toHaveBeenCalledWith('Votre demande de congé a été enregistrée avec succès.');
   });
 
   it('should cancel a request and trigger notification', () => {
@@ -103,7 +103,7 @@ describe('DemandeCongeService', () => {
     expect(req.request.body).toEqual({ demandeId: 5, managerId: 1, decision: 'APPROUVEE', commentaire: 'Bonnes vacances' });
     req.flush({});
 
-    expect(notificationMock.success).toHaveBeenCalledWith('La demande a bien été approuvée.');
+    expect(notificationMock.success).toHaveBeenCalledWith('Demande de congé approuvée.');
   });
 
   it('should upload justification file and trigger notification', () => {

@@ -49,7 +49,9 @@ describe('AuthService', () => {
       token: 'header.eyJzdWIiOiJ0ZXN0QGVtYWlsLmNvbSIsInJvbGUiOiJFTVBMT1lFIiwiaWF0IjoxNzg1NzY4NTkyLCJleHAiOjE3ODU4NTQ5OTJ9.signature',
       id: 2,
       nom: 'Dupont',
-      prenom: 'Jean'
+      prenom: 'Jean',
+      email: 'test@email.com',
+      role: 'EMPLOYE' as const
     };
 
     service.login({ email: 'test@email.com', motDePasse: 'password' }).subscribe(res => {

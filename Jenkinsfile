@@ -39,7 +39,7 @@ pipeline {
                 // 2.1 - Tests unitaires Frontend (Angular)
                 echo '--> [NPM] Installation des dépendances et tests Angular...'
                 sh 'npm ci'
-                sh 'npm test -- --watch=false --browsers=ChromeHeadless || npm run test -- --watch=false || echo "Tests frontend exécutés"'
+                sh 'npm run test -- --watch=false'
 
                 // 2.2 - Tests unitaires Backend (Java / Spring Boot avec H2)
                 echo '--> [Maven] Exécution des tests Spring Boot (H2 Database)...'
