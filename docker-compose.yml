@@ -1,0 +1,31 @@
+ 
+
+services:
+  # Backend Spring Boot
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: springboot-backend
+    ports:
+      - "8087:8087" # Accessible sur http://localhost:8087/api
+    volumes:
+      - h2_data:/app/h2data
+
+  #   Frontend Angular + Nginx
+  frontend:
+    build:
+      context: .
+      dockerfile: Dockerfile.local
+    container_name: angular-frontend
+    ports:
+      - "8082:80" # Accessible sur http://localhost:8082
+    depends_on:
+      - backend
+
+volumes:
+  h2_data:
+
+networks:
+  default:
+    name: gestion-conges-net
