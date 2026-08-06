@@ -7,6 +7,7 @@ pipeline {
         FRONTEND_IMAGE_NAME  = 'mon-app-frontend'
         BACKEND_IMAGE_NAME   = 'mon-app-backend'
         DOCKER_TAG           = "${BUILD_NUMBER}"
+        PATH                 = "C:\\Users\\mouha\\AppData\\Local\\Programs\\DockerDesktop\\resources\\bin;C:\\Program Files\\Docker\\Docker\\resources\\bin;${env.PATH}"
     }
 
     // Options globales du pipeline
