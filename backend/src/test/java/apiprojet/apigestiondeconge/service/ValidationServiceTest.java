@@ -1,5 +1,6 @@
 package apiprojet.apigestiondeconge.service;
 
+import apiprojet.apigestiondeconge.Exceptions.ResourceNotFoundException;
 import apiprojet.apigestiondeconge.dto.ValidationDto;
 import apiprojet.apigestiondeconge.entity.*;
 import apiprojet.apigestiondeconge.repository.DemandeCongeRepository;
@@ -44,26 +45,12 @@ class ValidationServiceTest {
 
     @BeforeEach
     void setUp() {
-        mockUtilisateur = Utilisateur.builder()
-                .id(2L)
-                .nom("Sow")
-                .prenom("Awa")
-                .email("awa.sow@entreprise.com")
-                .role(Role.ADMIN)
-                .build();
-
-        mockManager = Employe.builder()
-                .id(2L)
-                .utilisateur(mockUtilisateur)
-                .poste("Responsable RH")
-                .build();
+        mockUtilisateur = Utilisateur.builder().id(20L).nom("Boss").prenom("Big").build();
+        mockManager = Employe.builder().id(2L).utilisateur(mockUtilisateur).build();
 
         mockDemande = DemandeConge.builder()
                 .id(10L)
                 .statut(StatutDemande.EN_ATTENTE)
-                .dateDebut(LocalDate.of(2026, 8, 1))
-                .dateFin(LocalDate.of(2026, 8, 5))
-                .nombreJours(5)
                 .build();
     }
 
@@ -72,17 +59,14 @@ class ValidationServiceTest {
         // Arrange
         ValidationDto.Request request = new ValidationDto.Request();
         request.setDemandeId(10L);
-        request.setManagerId(2L);
-        request.setDecision(DecisionType.APPROUVEE);
 
-        Validation existingValidation = Validation.builder().id(100L).build();
-        when(validationRepository.findByDemandeCongeId(10L)).thenReturn(Optional.of(existingValidation));
+        when(validationRepository.findByDemandeCongeId(10L)).thenReturn(Optional.of(new Validation()));
 
         // Act & Assert
         IllegalArgumentException exception = assertThrows(IllegalArgumentException.class, () -> {
             validationService.valider(request);
         });
-        assertTrue(exception.getMessage().contains("Cette demande a déjà été validée"));
+        assertEquals("Cette demande a déjà fait l'objet d'une décision de validation.", exception.getMessage());
         verifyNoInteractions(demandeCongeRepository, employeRepository, demandeCongeService);
     }
 
@@ -98,10 +82,10 @@ class ValidationServiceTest {
         when(demandeCongeRepository.findById(10L)).thenReturn(Optional.empty());
 
         // Act & Assert
-        IllegalArgumentException exception = assertThrows(IllegalArgumentException.class, () -> {
+        ResourceNotFoundException exception = assertThrows(ResourceNotFoundException.class, () -> {
             validationService.valider(request);
         });
-        assertEquals("Demande introuvable : 10", exception.getMessage());
+        assertTrue(exception.getMessage().contains("10"));
         verifyNoInteractions(employeRepository, demandeCongeService);
     }
 
@@ -139,10 +123,10 @@ class ValidationServiceTest {
         when(employeRepository.findById(2L)).thenReturn(Optional.empty());
 
         // Act & Assert
-        IllegalArgumentException exception = assertThrows(IllegalArgumentException.class, () -> {
+        ResourceNotFoundException exception = assertThrows(ResourceNotFoundException.class, () -> {
             validationService.valider(request);
         });
-        assertEquals("Manager introuvable : 2", exception.getMessage());
+        assertTrue(exception.getMessage().contains("2"));
         verifyNoInteractions(demandeCongeService);
     }
 

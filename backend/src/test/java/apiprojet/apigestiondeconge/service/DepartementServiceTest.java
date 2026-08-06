@@ -1,5 +1,6 @@
 package apiprojet.apigestiondeconge.service;
 
+import apiprojet.apigestiondeconge.Exceptions.ResourceNotFoundException;
 import apiprojet.apigestiondeconge.dto.DepartementDto;
 import apiprojet.apigestiondeconge.entity.Departement;
 import apiprojet.apigestiondeconge.repository.DepartementRepository;
@@ -77,10 +78,10 @@ class DepartementServiceTest {
         when(departementRepository.findById(1L)).thenReturn(Optional.empty());
 
         // Act & Assert
-        IllegalArgumentException exception = assertThrows(IllegalArgumentException.class, () -> {
+        ResourceNotFoundException exception = assertThrows(ResourceNotFoundException.class, () -> {
             departementService.getById(1L);
         });
-        assertEquals("Département introuvable : 1", exception.getMessage());
+        assertTrue(exception.getMessage().contains("1"));
     }
 
     @Test

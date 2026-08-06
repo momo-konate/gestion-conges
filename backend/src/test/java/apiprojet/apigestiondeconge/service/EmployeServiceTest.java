@@ -1,5 +1,6 @@
 package apiprojet.apigestiondeconge.service;
 
+import apiprojet.apigestiondeconge.Exceptions.ResourceNotFoundException;
 import apiprojet.apigestiondeconge.dto.EmployeDto;
 import apiprojet.apigestiondeconge.entity.Departement;
 import apiprojet.apigestiondeconge.entity.Employe;
@@ -45,22 +46,9 @@ class EmployeServiceTest {
 
     @BeforeEach
     void setUp() {
-        mockUtilisateur = Utilisateur.builder()
-                .id(1L)
-                .nom("Diallo")
-                .prenom("Moussa")
-                .email("moussa@email.com")
-                .build();
-
-        mockDepartement = Departement.builder()
-                .id(10L)
-                .nom("IT")
-                .build();
-
-        mockManager = Employe.builder()
-                .id(100L)
-                .utilisateur(Utilisateur.builder().id(9L).prenom("Cheikh").nom("Gueye").build())
-                .build();
+        mockUtilisateur = Utilisateur.builder().id(1L).email("user@test.com").nom("Dupont").prenom("Jean").build();
+        mockDepartement = Departement.builder().id(10L).nom("Informatique").build();
+        mockManager = Employe.builder().id(100L).build();
     }
 
     @Test
@@ -70,7 +58,7 @@ class EmployeServiceTest {
 
         when(utilisateurRepository.findById(1L)).thenReturn(Optional.empty());
 
-        assertThrows(IllegalArgumentException.class, () -> {
+        assertThrows(ResourceNotFoundException.class, () -> {
             employeService.creer(request);
         });
         verify(employeRepository, never()).save(any());
