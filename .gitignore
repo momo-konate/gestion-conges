@@ -42,3 +42,8 @@ __screenshots__/
 # System files
 .DS_Store
 Thumbs.db
+
+# Logs & JVM Crash files
+*.log
+hs_err_pid*.log
+replay_pid*.log

@@ -1,15 +1,52 @@
-# GestionConges
+# Gestion des Conges
 
+<<<<<<< HEAD
 Ce projet a été généré avec [Angular CLI](https://github.com/angular/angular-cli) version 21.2.19.
 
 ## Serveur de développement
 
 Pour démarrer un serveur de développement local, exécutez :
+=======
+## Description du projet
+Application web de gestion des demandes de congés pour les employés et managers. Elle permet la soumission, le suivi, la validation et l'administration des demandes de congés, des soldes et des départements.
 
+## Technologies utilisées
+- Frontend : Angular 19, TypeScript, Vitest, Nginx
+- Backend : Java 17, Spring Boot 3, Spring Security (JWT), Spring Data JPA, H2 Database
+- CI/CD & Conteneurisation : Jenkins, Docker, Git
+
+## Prérequis
+- Node.js (v20 ou supérieur) et npm
+- Java JDK 17
+- Maven 3.8+
+- Docker Desktop
+- Jenkins avec exécuteur configuré
+>>>>>>> feature/ci-cd-docker
+
+## Comment lancer l'application
+
+### Lancer le Backend (Spring Boot)
 ```bash
-ng serve
+cd backend
+./mvnw spring-boot:run
+```
+L'API backend est accessible sur http://localhost:8087.
+
+### Lancer le Frontend (Angular)
+```bash
+npm install
+npm start
+```
+L'application frontend est accessible sur http://localhost:4200.
+
+## Comment construire l'image Docker
+
+### Construire l'image Frontend
+```bash
+docker build -t mon-app-frontend:latest -f ./Dockerfile .
 ```
 
+<<<<<<< HEAD
 Une fois le serveur lancé, ouvrez votre navigateur et accédez à `http://localhost:4200/`. L'application se rechargera automatiquement à chaque modification des fichiers source.
 
 ## Génération de code
@@ -22,10 +59,21 @@ ng generate component nom-du-composant
 
 Pour voir la liste complète des schématiques disponibles (comme les `components`, `directives` ou `pipes`), exécutez :
 
+=======
+### Construire l'image Backend
 ```bash
-ng generate --help
+cd backend
+./mvnw package -DskipTests
+docker build -t mon-app-backend:latest -f ./Dockerfile .
 ```
 
+### Exécuter via Docker Compose
+>>>>>>> feature/ci-cd-docker
+```bash
+docker-compose up --build
+```
+
+<<<<<<< HEAD
 ## Compilation
 
 Pour compiler le projet, exécutez :
@@ -57,3 +105,11 @@ Angular CLI ne fournit pas de framework de test e2e par défaut. Vous pouvez cho
 ## Ressources supplémentaires
 
 Pour plus d'informations sur l'utilisation d'Angular CLI, y compris une référence détaillée des commandes, consultez la page [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli).
+=======
+## Comment exécuter le pipeline Jenkins
+1. Ouvrir Jenkins sur http://localhost:8080.
+2. Créer ou sélectionner le job de type Pipeline `gestion-conges`.
+3. Configurer le dépôt Git avec l'URL du projet et cibler la branche `ci/cd-&-Docker-branch`.
+4. Spécifier le chemin du fichier de pipeline : `Jenkinsfile`.
+5. Clic sur Lancer le build (Build Now).
+>>>>>>> feature/ci-cd-docker

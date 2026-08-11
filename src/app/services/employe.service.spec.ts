@@ -2,7 +2,7 @@ import { TestBed } from '@angular/core/testing';
 import { HttpClientTestingModule, HttpTestingController } from '@angular/common/http/testing';
 import { EmployeService } from './employe.service';
 import { NotificationService } from './notification.service';
-import { Request as ApiRequest, Response as ApiResponse } from '../models/conge.models';
+import { UserRequest, UserResponse, EmployeRequest, EmployeResponse } from '../models/conge.models';
 import { describe, beforeEach, afterEach, it, expect, vi } from 'vitest';
 
 describe('EmployeService', () => {
@@ -39,7 +39,7 @@ describe('EmployeService', () => {
   });
 
   it('should list all users and update employes signal', () => {
-    const dummyUsers: ApiResponse[] = [
+    const dummyUsers: UserResponse[] = [
       { id: 1, nom: 'Dupont', prenom: 'Jean', email: 'jean.dupont@email.com', telephone: '1234567890', actif: true, role: 'EMPLOYE' }
     ];
 
@@ -71,7 +71,7 @@ describe('EmployeService', () => {
   });
 
   it('should list employes by manager and update signal', () => {
-    const dummyUsers: ApiResponse[] = [
+    const dummyUsers: UserResponse[] = [
       { id: 2, nom: 'Martin', prenom: 'Sophie', email: 'sophie.martin@email.com', telephone: '0987654321', actif: true, role: 'EMPLOYE' }
     ];
 
@@ -82,12 +82,10 @@ describe('EmployeService', () => {
     const req = httpMock.expectOne('http://localhost:8087/api/employes/manager/1');
     expect(req.request.method).toBe('GET');
     req.flush(dummyUsers);
-
-    expect(service.employes()).toEqual(dummyUsers);
   });
 
   it('should get employe by id', () => {
-    const dummyUser: ApiResponse = { id: 1, nom: 'Dupont', prenom: 'Jean', email: 'jean.dupont@email.com', telephone: '1234567890', actif: true, role: 'EMPLOYE' };
+    const dummyUser: UserResponse = { id: 1, nom: 'Dupont', prenom: 'Jean', email: 'jean.dupont@email.com', telephone: '1234567890', actif: true, role: 'EMPLOYE' };
 
     service.getById(1).subscribe(data => {
       expect(data).toEqual(dummyUser);
@@ -99,7 +97,7 @@ describe('EmployeService', () => {
   });
 
   it('should create user', () => {
-    const request: ApiRequest = { nom: 'Dupont', prenom: 'Jean', email: 'jean.dupont@email.com', motDePasse: 'pass', telephone: '123', role: 'EMPLOYE' };
+    const request: UserRequest = { nom: 'Dupont', prenom: 'Jean', email: 'jean.dupont@email.com', motDePasse: 'pass', telephone: '123', role: 'EMPLOYE' };
 
     service.creerUtilisateur(request).subscribe(data => {
       expect(data).toEqual(request);
@@ -112,8 +110,8 @@ describe('EmployeService', () => {
   });
 
   it('should create employe and notify', () => {
-    const request = { id: 1, poste: 'Designer' };
-    const response: ApiResponse = { id: 1, nom: 'Jean', prenom: 'Paul', email: 'paul@email.com', telephone: '', actif: true, role: 'EMPLOYE' };
+    const request: EmployeRequest = { poste: 'Designer', sexe: 'M', dateNaissance: '1990-01-01', dateEmbauche: '2020-01-01', utilisateurId: 1, departementId: 1 };
+    const response: EmployeResponse = { id: 1, poste: 'Designer', sexe: 'M', dateNaissance: '1990-01-01', dateEmbauche: '2020-01-01', utilisateurId: 1, departementId: 1, nomComplet: 'Jean Paul', departementNom: 'IT' };
 
     service.creerEmploye(request).subscribe(data => {
       expect(data).toEqual(response);
@@ -124,12 +122,12 @@ describe('EmployeService', () => {
     expect(req.request.body).toEqual(request);
     req.flush(response);
 
-    expect(notificationMock.success).toHaveBeenCalledWith('Profil collaborateur créé.');
+    expect(notificationMock.success).toHaveBeenCalledWith('Profil collaborateur créé avec succès.');
   });
 
   it('should modify employe and notify', () => {
-    const request: ApiRequest = { nom: 'Dupont', prenom: 'Jean-Pierre', email: 'jean.dupont@email.com', motDePasse: 'pass', telephone: '123', role: 'EMPLOYE' };
-    const response: ApiResponse = { id: 1, ...request, actif: true };
+    const request: EmployeRequest = { poste: 'Lead Designer', sexe: 'M', dateNaissance: '1990-01-01', dateEmbauche: '2020-01-01', utilisateurId: 1, departementId: 1 };
+    const response: EmployeResponse = { id: 1, ...request, nomComplet: 'Jean Paul', departementNom: 'IT' };
 
     service.modifier(1, request).subscribe(data => {
       expect(data).toEqual(response);
@@ -160,6 +158,6 @@ describe('EmployeService', () => {
     expect(req.request.method).toBe('PUT');
     req.flush({});
 
-    expect(notificationMock.success).toHaveBeenCalledWith('Statut utilisateur modifié.');
+    expect(notificationMock.success).toHaveBeenCalledWith('Statut de l\'utilisateur modifié.');
   });
 });

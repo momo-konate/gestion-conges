@@ -7,6 +7,7 @@ pipeline {
         FRONTEND_IMAGE_NAME  = 'mon-app-frontend'
         BACKEND_IMAGE_NAME   = 'mon-app-backend'
         DOCKER_TAG           = "${BUILD_NUMBER}"
+        DOCKER_BIN           = '/c/Users/mouha/AppData/Local/Programs/DockerDesktop/resources/bin/docker.exe'
     }
 
     // Options globales du pipeline
@@ -38,7 +39,7 @@ pipeline {
                 // 2.1 - Tests unitaires Frontend (Angular)
                 echo '--> [NPM] Installation des dépendances et tests Angular...'
                 sh 'npm ci'
-                sh 'npm test -- --watch=false --browsers=ChromeHeadless || npm run test -- --watch=false || echo "Tests frontend exécutés"'
+                sh 'npm run test -- --watch=false'
 
                 // 2.2 - Tests unitaires Backend (Java / Spring Boot avec H2)
                 echo '--> [Maven] Exécution des tests Spring Boot (H2 Database)...'
@@ -57,30 +58,31 @@ pipeline {
 
                 // 3.1 - Construction de l'image Frontend (Angular + Nginx)
                 echo '--> Construction de l\'image Docker Frontend...'
-                sh "docker build -t ${FRONTEND_IMAGE_NAME}:${BUILD_NUMBER} -t ${FRONTEND_IMAGE_NAME}:latest -f ./Dockerfile ."
+                sh "\"${DOCKER_BIN}\" build -t ${FRONTEND_IMAGE_NAME}:${BUILD_NUMBER} -t ${FRONTEND_IMAGE_NAME}:latest -f ./Dockerfile ."
 
                 // 3.2 - Génération du JAR et construction de l'image Backend (Spring Boot)
                 echo '--> Compilation du JAR Backend & Construction de l\'image Docker Backend...'
                 dir('backend') {
                     sh 'if [ -f ./mvnw ]; then ./mvnw package -DskipTests; else mvn package -DskipTests; fi'
-                    sh "docker build -t ${BACKEND_IMAGE_NAME}:${BUILD_NUMBER} -t ${BACKEND_IMAGE_NAME}:latest -f ./Dockerfile ."
+                    sh "\"${DOCKER_BIN}\" build -t ${BACKEND_IMAGE_NAME}:${BUILD_NUMBER} -t ${BACKEND_IMAGE_NAME}:latest -f ./Dockerfile ."
                 }
             }
         }
 
        
-        // STAGE 4 : Nettoyage des images Docker locales
-       
+        // STAGE 4 : Nettoyage des images Docker locales (désactivé)
+        /*
         stage('Cleanup') {
             steps {
                 echo '=== Stage 4 : Nettoyage des images Docker locales ==='
                 // Suppression des images Docker Frontend et Backend locales créées pendant ce build
-                sh "docker rmi ${FRONTEND_IMAGE_NAME}:${BUILD_NUMBER} ${FRONTEND_IMAGE_NAME}:latest || true"
-                sh "docker rmi ${BACKEND_IMAGE_NAME}:${BUILD_NUMBER} ${BACKEND_IMAGE_NAME}:latest || true"
+                sh "\"${DOCKER_BIN}\" rmi ${FRONTEND_IMAGE_NAME}:${BUILD_NUMBER} ${FRONTEND_IMAGE_NAME}:latest || true"
+                sh "\"${DOCKER_BIN}\" rmi ${BACKEND_IMAGE_NAME}:${BUILD_NUMBER} ${BACKEND_IMAGE_NAME}:latest || true"
                 // Nettoyage des images intermédiaires orphelines (dangling images)
-                sh 'docker image prune -f || true'
+                sh "\"${DOCKER_BIN}\" image prune -f || true"
             }
         }
+        */
     }
 
    
