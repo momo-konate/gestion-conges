@@ -1,4 +1,4 @@
-# Gestion des Conges
+<img width="1366" height="588" alt="image" src="https://github.com/user-attachments/assets/7d50e9e1-b584-491a-982a-9096e16802c3" /># Gestion des Conges
 
 <<<<<<< HEAD
 Ce projet a été généré avec [Angular CLI](https://github.com/angular/angular-cli) version 21.2.19.
@@ -108,7 +108,7 @@ Pour plus d'informations sur l'utilisation d'Angular CLI, y compris une référe
 =======
 ## Comment exécuter le pipeline Jenkins
 1. Ouvrir Jenkins sur http://localhost:8080.
-2. Créer ou sélectionner le job de type Pipeline `gestion-conges`.
+2. Créer ou sélectionner le job de type Pipeline `TimeOff`.
 3. Configurer le dépôt Git avec l'URL du projet et cibler la branche `ci/cd-&-Docker-branch`.
 4. Spécifier le chemin du fichier de pipeline : `Jenkinsfile`.
 5. Clic sur Lancer le build (Build Now).
